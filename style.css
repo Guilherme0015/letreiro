@@ -3,11 +3,10 @@
     width: 100vw;
     height: 100vh;
     box-sizing: border-box;
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
+    padding: 20px; /* IMPORTANTE: Mantendo o padding de 20px */
+    position: relative; /* FUNDAMENTAL para que #marquee se posicione corretamente */
+    overflow: hidden; 
     
-    /* Fundo com gradiente suave */
     background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -17,28 +16,24 @@
 #marquee {
     /* Posição e Layout */
     position: absolute;
-    left: 0; 
+    left: 0; /* Começa na borda do container (antes do padding) */
     top: 50%;
     transform: translateY(-50%);
     white-space: nowrap; 
     
     /* Estilo do Texto */
-    font-size: 4em; /* Aumentado para melhor visualização */
-    font-family: 'Montserrat', sans-serif; /* Fonte moderna (se não carregar, usa sans-serif) */
-    font-weight: 700; /* Negrito */
+    font-size: 4em; 
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; 
     
     /* COR VERDE VIBRANTE */
     color: #2ECC71; 
     
-    /* Sombra de Texto Trabalhada (Efeito 3D/Profundidade) */
+    /* Sombra de Texto Trabalhada */
     text-shadow: 
-        1px 1px 0px #1E8449, /* Sombra escura (Base) */
+        1px 1px 0px #1E8449, 
         2px 2px 0px #1E8449, 
-        4px 4px 6px rgba(0, 0, 0, 0.4); /* Sombra suave (Brilho) */
+        4px 4px 6px rgba(0, 0, 0, 0.4); 
 
     padding: 10px 0;
 }
-
-/* Adicionando uma fonte externa para o design, idealmente linkada no HTML */
-/* Para carregar a fonte 'Montserrat', adicione esta linha no <head> do seu HTML: */
-/* <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet"> */
