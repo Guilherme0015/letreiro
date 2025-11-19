@@ -1,48 +1,34 @@
-/* d. Defina a largura e altura da tela. */
-.tela-container {
-    width: 100vw; /* 100% da Largura da Viewport */
-    height: 100vh; /* 100% da Altura da Viewport */
-    background-color: #f0f0f0; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    overflow: hidden; 
+/*
+ * d. Defina a largura e altura da tela.
+ * e. Determine o espaço livre em torno do letreiro.
+ */
+#container {
+    width: 100vw; /* Largura total da viewport */
+    height: 100vh; /* Altura total da viewport */
+    border: 2px solid #333; /* Apenas para visualização dos limites */
+    box-sizing: border-box;
+    padding: 20px; /* Espaço livre em torno do letreiro (margem interna) */
+    position: relative; /* Necessário para posicionamento absoluto do letreiro */
+    overflow: hidden; /* Oculta o que ultrapassa os limites do container */
+    background-color: #f0f0f0;
 }
 
-.letreiro {
-    /* e. Determine o espaço livre em torno do letreiro. */
-    padding: 20px; 
-    margin: 40px; 
-    background-color: #333; 
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    /* f. Defina o alinhamento do texto em torno do letreiro. */
-    text-align: center; 
-    width: 90%; 
-    white-space: nowrap; /* Impede que o texto quebre linha */
-
-    /* Aplicação da Animação (a, b, c, g) */
-    /* a. Vai e volta | g. Velocidade (20s) | b. Inicia da esquerda */
-    animation: slide 20s linear infinite alternate;
-}
-
-.texto-motivacional {
-    color: #fff; 
-    font-size: 2.5em; 
-    font-family: 'Arial', sans-serif;
-    font-weight: bold;
-}
-
-/* 🎨 Definição da Animação (Keyframes) */
-@keyframes slide {
-    /* 0% (Início) - Esquerda */
-    0% {
-        transform: translateX(0%);
-    }
+#marquee {
+    /* O letreiro começa fora da tela, à esquerda */
+    position: absolute;
+    left: 0; 
+    top: 50%; /* Centraliza verticalmente */
+    transform: translateY(-50%);
     
-    /* 100% (Fim) - Direita */
-    100% {
-        /* Move o letreiro para a direita, descontando as margens e a largura para tocar a borda */
-        transform: translateX(calc(100vw - 100% - 80px)); 
-    }
+    /* Estilo do texto */
+    font-size: 3em;
+    font-family: 'Arial', sans-serif;
+    color: #007bff;
+    white-space: nowrap; /* Impede que o texto quebre linha */
+    
+    /* f. Defina o alinhamento do texto em torno do letreiro. */
+    text-align: center; /* O texto está dentro de um span, mas definimos aqui */
+    
+    /* Garante que o texto tenha espaço para ser exibido */
+    padding: 10px 0;
 }
