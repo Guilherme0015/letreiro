@@ -23,11 +23,12 @@
     /* Estilo do texto */
     font-size: 3em;
     font-family: 'Arial', sans-serif;
-    color: #007bff;
+    /* COR VERDE APLICADA AQUI */
+    color: #28a745; 
     white-space: nowrap; /* Impede que o texto quebre linha */
     
     /* f. Defina o alinhamento do texto em torno do letreiro. */
-    text-align: center; /* O texto está dentro de um span, mas definimos aqui */
+    text-align: center; 
     
     /* Garante que o texto tenha espaço para ser exibido */
     padding: 10px 0;
