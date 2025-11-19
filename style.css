@@ -1,35 +1,44 @@
-/*
- * d. Defina a largura e altura da tela.
- * e. Determine o espaço livre em torno do letreiro.
- */
+/* CONTAINER: Tela com Gradiente e Borda Suave */
 #container {
-    width: 100vw; /* Largura total da viewport */
-    height: 100vh; /* Altura total da viewport */
-    border: 2px solid #333; /* Apenas para visualização dos limites */
+    width: 100vw;
+    height: 100vh;
     box-sizing: border-box;
-    padding: 20px; /* Espaço livre em torno do letreiro (margem interna) */
-    position: relative; /* Necessário para posicionamento absoluto do letreiro */
-    overflow: hidden; /* Oculta o que ultrapassa os limites do container */
-    background-color: #f0f0f0;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    
+    /* Fundo com gradiente suave */
+    background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
+/* LETREIRO: Cor Verde e Efeitos Visuais */
 #marquee {
-    /* O letreiro começa fora da tela, à esquerda */
+    /* Posição e Layout */
     position: absolute;
     left: 0; 
-    top: 50%; /* Centraliza verticalmente */
+    top: 50%;
     transform: translateY(-50%);
+    white-space: nowrap; 
     
-    /* Estilo do texto */
-    font-size: 3em;
-    font-family: 'Arial', sans-serif;
-    /* COR VERDE APLICADA AQUI */
-    color: #28a745; 
-    white-space: nowrap; /* Impede que o texto quebre linha */
+    /* Estilo do Texto */
+    font-size: 4em; /* Aumentado para melhor visualização */
+    font-family: 'Montserrat', sans-serif; /* Fonte moderna (se não carregar, usa sans-serif) */
+    font-weight: 700; /* Negrito */
     
-    /* f. Defina o alinhamento do texto em torno do letreiro. */
-    text-align: center; 
+    /* COR VERDE VIBRANTE */
+    color: #2ECC71; 
     
-    /* Garante que o texto tenha espaço para ser exibido */
+    /* Sombra de Texto Trabalhada (Efeito 3D/Profundidade) */
+    text-shadow: 
+        1px 1px 0px #1E8449, /* Sombra escura (Base) */
+        2px 2px 0px #1E8449, 
+        4px 4px 6px rgba(0, 0, 0, 0.4); /* Sombra suave (Brilho) */
+
     padding: 10px 0;
 }
+
+/* Adicionando uma fonte externa para o design, idealmente linkada no HTML */
+/* Para carregar a fonte 'Montserrat', adicione esta linha no <head> do seu HTML: */
+/* <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet"> */

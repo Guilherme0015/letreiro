@@ -8,34 +8,32 @@ let posicaoX = 0; // Posição inicial (em pixels)
 let direcao = 1; // 1 para direita, -1 para esquerda
 
 /*
- * a. O letreiro deve deslizar até o outro lado da tela mas, quando chegar lá, ele deve voltar.
- * b. Iniciando da esquerda para a direita.
- * c. O texto deve conter uma frase motivacional, deslizando pela tela, no eixo horizontal.
+ * Função de animação que move e inverte a direção do letreiro.
  */
 function animarLetreiro() {
     // 1. Calcula a nova posição
     posicaoX += direcao * VELOCIDADE;
 
     // 2. Obtém os limites do contêiner e do letreiro
-    const larguraContainer = container.clientWidth - (2 * 20); // subtrai o padding de 20px (esquerda/direita)
+    // Assume-se que o padding do container é 20px
+    const paddingContainer = 20;
+    const larguraContainer = container.clientWidth - (2 * paddingContainer); 
     const larguraLetreiro = letreiro.clientWidth;
 
-    // 3. Verifica e inverte a direção
-    // Inverte se:
-    // a) Está indo para a direita (direcao > 0) e o letreiro ultrapassa o limite direito
+    // 3. Verifica e inverte a direção (se atingiu a borda)
+    
+    // Borda Direita
     if (direcao > 0 && posicaoX + larguraLetreiro >= larguraContainer) {
-        direcao = -1; // b. Volta para a esquerda
-        // Ajusta a posição para não ultrapassar
-        posicaoX = larguraContainer - larguraLetreiro;
+        direcao = -1; 
+        posicaoX = larguraContainer - larguraLetreiro; // Corrige a posição para evitar ultrapassagem
     } 
-    // b) Está indo para a esquerda (direcao < 0) e o letreiro ultrapassa o limite esquerdo (0)
+    // Borda Esquerda
     else if (direcao < 0 && posicaoX <= 0) {
-        direcao = 1; // b. Volta para a direita (inicia da esquerda para a direita)
-        // Ajusta a posição para não ultrapassar
-        posicaoX = 0;
+        direcao = 1; 
+        posicaoX = 0; // Corrige a posição
     }
 
-    // 4. Aplica a nova posição ao letreiro
+    // 4. Aplica a nova posição (Translação no Eixo X)
     letreiro.style.left = posicaoX + 'px';
 
     // 5. Continua a animação no próximo frame
